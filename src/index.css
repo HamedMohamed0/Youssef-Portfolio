@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body{
+  background-color: #161616;
+}
+.glass-effect {
+  @apply bg-primary/5 backdrop-blur-md border border-primary/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4)];
+}
+.glass-button{
+  @apply glass-effect rounded-full;
+}
+@font-face {
+  font-family: glitch;
+  src: url(../public/fonts/SDGlitch_Demo.ttf);
+}
+.glitch{
+  font-family: glitch;
+}
+@font-face {
+  font-family: nico;
+  src: url(../public/fonts/NicoMoji-Regular.ttf);
+}
+.nico {
+  font-family: nico;
+}
+@font-face {
+  font-family: Audiowide;
+  src: url(../public/fonts/Audiowide-Regular.ttf);
+}
+.Audiowide {
+  font-family: Audiowide;
+}
+
+.my-bg-gradient {
+  @apply bg-gradient-to-r from-primary to-secondary;
+}
+
+.header-text{
+  @apply m-auto font-bold Audiowide text-6xl max-md:text-5xl max-sm:text-4xl w-fit mb-36 max-sm:mb-16 h-16 text-center;
+}
+
+.cv::before,
+.cv::after {
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full -z-10 opacity-25 animate-pulse glass-effect;
+}
+.cv::after{
+  @apply w-24 h-24;
+}
+.cv::before{
+  @apply w-28 h-28 ;
+}
+.card-style{
+  @apply glass-effect text-white py-8 rounded-lg w-72 max-md:w-44 max-md:py-5 nico 
+}
+.theme-button .classic-theme .classic:checked + .indicator{
+  @apply -right-3 w-[105px] max-md:right-[-10px] max-md:w-[85px];
+}
+@layer components {
+  @media (max-width: 640px) {
+    .container {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+}
+
+/* Sweet Alert */
+.swal2-success-ring,
+.swal2-success-fix,
+.swal2-success-circular-line-right,
+.swal2-success-circular-line-left {
+  display: none !important;
+}
+.swal2-success {
+  color: #10b981; /* لون Tailwind الأخضر */
+  border-color: #10b981 !important;
+}
+
+.swal2-success-line-tip,
+.swal2-success-line-long {
+  background-color: #10b981 !important;
+}
+
+.swal2-success-ring {
+  border-color: #10b981 !important;
+}
